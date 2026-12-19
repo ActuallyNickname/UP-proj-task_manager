@@ -14,6 +14,9 @@
             <h4><i class="bi bi-plus-circle"></i> Новая задача</h4>
         </div>
         <div class="card-body">
+            <% if (request.getAttribute("error") != null) { %>
+            <div class="alert alert-danger"><%= request.getAttribute("error") %></div>
+            <% } %>
             <form action="${pageContext.request.contextPath}/add" method="post">
                 <input type="hidden" name="volume" value="простая">
 

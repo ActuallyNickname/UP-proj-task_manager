@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 @WebServlet("/add")
 public class TaskAddServlet extends HttpServlet {
@@ -34,8 +35,16 @@ public class TaskAddServlet extends HttpServlet {
 
         String title = req.getParameter("title");
         String description = req.getParameter("description");
-        LocalDate dueDate = LocalDate.parse(req.getParameter("dueDate"));
         String volume = req.getParameter("volume");
+
+        LocalDate dueDate;
+        try {
+            dueDate = LocalDate.parse(req.getParameter("dueDate"));
+        } catch (DateTimeParseException | NullPointerException e) {
+            req.setAttribute("error", "Некорректная дата выполнения. Укажите срок полностью");
+            req.getRequestDispatcher("/WEB-INF/views/form.jsp").forward(req, resp);
+            return;
+        }
 
         Task task = new Task(title, description, dueDate, volume, null);
         task.setUser(user);
