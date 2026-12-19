@@ -67,6 +67,14 @@
             <version>5.1.1</version>
             <scope>test</scope>
         </dependency>
+
+
+        <!-- BCrypt для хеширования паролей -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
     </dependencies>
 
     <build>
