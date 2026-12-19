@@ -39,6 +39,12 @@
                         <input type="password" name="password" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Войти</button>
+                    <% if (request.getAttribute("error") != null) { %>
+                    <div class="alert alert-danger mt-3"><%= request.getAttribute("error") %></div>
+                    <% } %>
+                    <% if (request.getAttribute("message") != null) { %>
+                    <div class="alert alert-success mt-3"><%= request.getAttribute("message") %></div>
+                    <% } %>
                 </form>
             </div>
             <!-- Форма регистрации -->
